@@ -1,5 +1,5 @@
 /* =========================================================
-   IRONCREST HOUSE — comportamento
+   ACADEMIA ESPAÇO VIDA — comportamento
    Configuração no topo: edite WHATSAPP_NUMBER e endereço.
    ========================================================= */
 (() => {
@@ -7,8 +7,8 @@
 
   /* ---------- Configuração ---------- */
   const CONFIG = {
-    WHATSAPP_NUMBER: "5500000000000", // DDI + DDD + número, só dígitos
-    BRAND: "Ironcrest House",
+    WHATSAPP_NUMBER: "558531229404", // DDI + DDD + número, só dígitos
+    BRAND: "Academia Espaço Vida",
   };
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
@@ -102,39 +102,6 @@
     items.forEach((el) => io.observe(el));
   };
 
-  /* ---------- Contadores ---------- */
-  const initCounters = () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const format = (el, n) =>
-      `${el.dataset.prefix || ""}${n.toLocaleString("pt-BR")}${el.dataset.suffix || ""}`;
-
-    const run = (el) => {
-      const target = Number(el.dataset.count);
-      if (reduce) return (el.textContent = format(el, target));
-      const duration = 1600;
-      const start = performance.now();
-      const tick = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = format(el, Math.round(target * eased));
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            run(e.target);
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.6 }
-    );
-    $$("[data-count]").forEach((el) => io.observe(el));
-  };
-
   /* ---------- Mapa ---------- */
   const initMap = () => {
     const iframe = $("#mapa");
@@ -224,7 +191,6 @@
     initMenu();
     initActiveLinks();
     initReveal();
-    initCounters();
     initMap();
     initPlans();
     initForm();
